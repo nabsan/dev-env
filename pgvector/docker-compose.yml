@@ -1,0 +1,25 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg17
+    container_name: pgvector01
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${NAISHARE_DB_NAME:-naishare}
+      POSTGRES_USER: ${NAISHARE_DB_USER:-naishare}
+      POSTGRES_PASSWORD: ${NAISHARE_DB_PASSWORD:-naishare_dev_password}
+      FLOWISE_DB_NAME: ${FLOWISE_DB_NAME:-flowise}
+    ports:
+      - "${NAISHARE_DB_PORT:-5433}:5432"
+    volumes:
+      - ./db/data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${NAISHARE_DB_USER:-naishare} -d ${NAISHARE_DB_NAME:-naishare}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  default:
+    name: dev-net
+    external: true

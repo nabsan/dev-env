@@ -1,0 +1,21 @@
+services:
+  flowise:
+    image: flowiseai/flowise
+    container_name: flowise
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DATABASE_TYPE=postgres
+      - DATABASE_HOST=pgvector01
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=${FLOWISE_DB_NAME:-naishare}
+      - DATABASE_USER=${FLOWISE_DB_USER:-naishare}
+      - DATABASE_PASSWORD=${FLOWISE_DB_PASSWORD:-naishare_dev_password}
+      - DATABASE_URL=postgres://${FLOWISE_DB_USER:-naishare}:${FLOWISE_DB_PASSWORD:-naishare_dev_password}@pgvector01:5432/${FLOWISE_DB_NAME:-naishare}
+
+networks:
+  default:
+    name: dev-net
+    external: true

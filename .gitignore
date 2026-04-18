@@ -1,0 +1,5 @@
+.env
+
+# PostgreSQL bind-mount data
+pgvector/db/data/
+pgvector/db/data_bad_env_*/
