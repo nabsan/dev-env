@@ -7,6 +7,7 @@ Docker Desktop on Windows/WSL2 で使うローカル開発環境です。
 - `pgvector`: naishare 用 PostgreSQL + pgvector
 - `flowise`: Flowise
 - `openwebui`: Open WebUI
+- `jupyter`: GPU-enabled JupyterLab workspace
 - `ollama`: Docker 外のホスト側 Ollama を利用
 
 ## 構成

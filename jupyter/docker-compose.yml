@@ -1,0 +1,32 @@
+services:
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jupyter-gpu
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-codex-jupyter}
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - PYTHONPATH=/workspace/src
+    volumes:
+      - ../../jpt-notebooks:/workspace
+      - ../../jpt-notebooks/data:/data
+    working_dir: /workspace
+    command: >
+      bash -lc "pip install --no-cache-dir -r /workspace/requirements.txt &&
+      jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
+      --allow-root
+      --ServerApp.allow_remote_access=True
+      --ServerApp.token=${JUPYTER_TOKEN:-codex-jupyter}
+      --ServerApp.root_dir=/workspace"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    gpus: all
+
+networks:
+  default:
+    name: dev-net
+    external: true
